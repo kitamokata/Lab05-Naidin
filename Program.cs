@@ -5,26 +5,26 @@
 //     default: Console.WriteLine("Будни"); break;
 // }
 
-int score = 78;
+// int score = 78;
 
-switch (score)
-{
-    case >= 0 and < 39:
-        Console.WriteLine("Неудовлетворительно");
-        break;
-    case >= 40 and < 59:
-        Console.WriteLine("Удовлетворительно");
-        break;
-    case >= 60 and < 79:
-        Console.WriteLine("Хорошо");
-        break;
-    case >= 80 and <= 100:
-        Console.WriteLine("Отлично");
-        break;
-    default:
-        Console.WriteLine("Некорректный балл");
-        break;
-}
+// switch (score)
+// {
+//     case >= 0 and < 39:
+//         Console.WriteLine("Неудовлетворительно");
+//         break;
+//     case >= 40 and < 59:
+//         Console.WriteLine("Удовлетворительно");
+//         break;
+//     case >= 60 and < 79:
+//         Console.WriteLine("Хорошо");
+//         break;
+//     case >= 80 and <= 100:
+//         Console.WriteLine("Отлично");
+//         break;
+//     default:
+//         Console.WriteLine("Некорректный балл");
+//         break;
+// }
 
 
 // int score = -1;
@@ -82,54 +82,76 @@ switch (score)
 //         Console.WriteLine("Продвинутый уровень");
 //         break;
 // }
+// Задание А
+// Console.Write("Ведите номер месяца: ");
+// int month = int.Parse(Console.ReadLine());
 
+// string season = month switch
+// {
+//     12 or 1 or 2 => "Зима",
+//     3 or 4 or 5 => "Весна",
+//     6 or 7 or 8 => "Лето",
+//     9 or 10 or 11 => "Осень",
+//     _ => "Неверный месяц"
+// };
 
-/*
-Самостоятельные задания ★
-Задача
-*/
-// Console.Write("Введите возраст: ");
+// Console.WriteLine($"Время года: {season}");
+
+// Задание Б
+// Console.Write("Введите ваш возраст: ");
 // int age = int.Parse(Console.ReadLine());
 
-// string result = age switch
+// string category = age switch
 // {
-//     >= 65 => "Пенсионер",
-//     >= 18 and <= 64 => "Взрослый",
-//     >= 7 and <= 17 => "Подросток",
-//     >= 0 and <= 6 => "Ребёнок",
+//     < 0 => "Ошибка",
+//     >= 0 and < 7 => "Ребёнок",
+//     >= 7 and < 18 => "Подросток",
+//     >= 18 and < 65 => "Взрослый",
+//     >= 65 => "Пенсионер"
+// };
+
+// Console.WriteLine($"Вы {category}");
+
+// Вариант 2
+// Console.WriteLine();
+// Console.WriteLine("Вариант 2");
+// Console.WriteLine();
+
+// Console.Write("Введите ваш балл: ");
+// int ball = int.Parse(Console.ReadLine());
+
+// string category1 = ball switch
+// {
+//     >= 0 and < 40 => "Неудовлетворительно",
+//     >= 40 and < 60 => "Удовлетворительно",
+//     >= 60 and < 80 => "Хорошо",
+//     >= 80 and < 100 => "Отлично",
 //     _ => "Ошибка"
 // };
 
-// Console.WriteLine(result);
+// Console.WriteLine($"Ваша оценка: {category1}");
 
+// Вариант 6
+Console.WriteLine();
+Console.WriteLine("Вариант 6");
+Console.WriteLine();
 
-// Console.Write("Введите свою фамилию: ");
-// string surname = Console.ReadLine()!.Trim();
-// if (string.IsNullOrEmpty(surname)) {
-// Console.WriteLine("Фамилия не введена. Завершение работы.");
-// return;
-// }
-// Random rnd = new(surname.GetHashCode() + DateTime.Now.DayOfYear);
-// var assigned = Enumerable.Range(1, 10)
-// .OrderBy(_ => rnd.Next())
-// .Take(2)
-// .OrderBy(x => x)
-// .ToList();
-// Console.WriteLine($"Задачи: №{assigned[0]} и №{assigned[1]}");
+Console.Write("Введите вашу роль: ");
+string role = Console.ReadLine();
+bool verification = true;
 
+if (role == "teacher") {
+    Console.Write("У вас подтвержденный аккаунт? (true или false): ");
+    verification = bool.Parse(Console.ReadLine());
+}
 
-// // Вариант 2
-// Console.Write("Введите число: ");
-// int score = int.Parse(Console.ReadLine());
+string access = role switch
+{
+    "admin" => "Полный доступ",
+    "teacher" when (verification == true) => "Доступ преподавателя",
+    "teacher" when (verification == false) => "Требуется подтверждение",
+    "user" => "Ограниченный доступ",
+    _ => "Доступ запрещён"
+};
 
-// string result = score switch
-// {
-//     >= 0 and <= 39 => "Неудовлетворительно",
-//     >= 40 and <= 59 => "Удовлетворительно",
-//     >= 60 and <= 79 => "Хорошо",
-//     >= 80 and <= 100 => "Отлично",
-//     _ => "Ошибка"
-
-// };
-
-// Console.WriteLine(result);
+Console.WriteLine(access);
